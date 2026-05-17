@@ -241,7 +241,7 @@ export const Clouds = ({
               args={[opacities, 1]}
             />
           </planeGeometry>
-          <meshLambertMaterial
+          <meshBasicMaterial
             transparent
             map={texture}
             depthWrite={false}
@@ -402,33 +402,114 @@ export const Cloud = (props: CloudProps) => {
 };
 
 export default function CloudGroup() {
-  const ref = useRef<Group>(null!);
-  const cloud0 = useRef<Group>(null!);
   const cloud = useConfigStore((s) => s.cloud);
-
-  useFrame((state, delta) => {
-    ref.current.rotation.y = Math.cos(state.clock.elapsedTime / 2) / 2;
-    ref.current.rotation.x = Math.sin(state.clock.elapsedTime / 2) / 2;
-    cloud0.current.rotation.y -= delta / 5;
-  });
+  const cloudConfigs = [
+    {
+      bounds: [62, 7, 24] as [number, number, number],
+      position: [-88, 112, 220] as [number, number, number],
+      volume: 36,
+      opacity: 0.32,
+      fade: 120,
+      segments: 20,
+      seed: 11,
+    },
+    {
+      bounds: [56, 6, 22] as [number, number, number],
+      position: [-38, 108, 206] as [number, number, number],
+      volume: 34,
+      opacity: 0.28,
+      fade: 116,
+      segments: 18,
+      seed: 12,
+    },
+    {
+      bounds: [64, 8, 26] as [number, number, number],
+      position: [8, 116, 196] as [number, number, number],
+      volume: 38,
+      opacity: 0.34,
+      fade: 124,
+      segments: 22,
+      seed: 13,
+    },
+    {
+      bounds: [54, 6, 20] as [number, number, number],
+      position: [54, 110, 186] as [number, number, number],
+      volume: 32,
+      opacity: 0.3,
+      fade: 112,
+      segments: 18,
+      seed: 14,
+    },
+    {
+      bounds: [68, 8, 28] as [number, number, number],
+      position: [-58, 118, 170] as [number, number, number],
+      volume: 40,
+      opacity: 0.36,
+      fade: 130,
+      segments: 24,
+      seed: 15,
+    },
+    {
+      bounds: [60, 7, 24] as [number, number, number],
+      position: [-8, 112, 158] as [number, number, number],
+      volume: 35,
+      opacity: 0.33,
+      fade: 118,
+      segments: 20,
+      seed: 16,
+    },
+    {
+      bounds: [66, 8, 26] as [number, number, number],
+      position: [46, 116, 150] as [number, number, number],
+      volume: 39,
+      opacity: 0.35,
+      fade: 126,
+      segments: 22,
+      seed: 17,
+    },
+    {
+      bounds: [50, 6, 18] as [number, number, number],
+      position: [92, 108, 174] as [number, number, number],
+      volume: 30,
+      opacity: 0.27,
+      fade: 106,
+      segments: 16,
+      seed: 18,
+    },
+    {
+      bounds: [58, 7, 22] as [number, number, number],
+      position: [-22, 120, 136] as [number, number, number],
+      volume: 34,
+      opacity: 0.31,
+      fade: 114,
+      segments: 18,
+      seed: 19,
+    },
+    {
+      bounds: [52, 6, 20] as [number, number, number],
+      position: [34, 114, 126] as [number, number, number],
+      volume: 31,
+      opacity: 0.29,
+      fade: 110,
+      segments: 17,
+      seed: 20,
+    },
+  ];
 
   return (
-    <Clouds ref={ref} visible={cloud}>
-      <Cloud
-        ref={cloud0}
-        bounds={[50, 10, 10]}
-        position={[100, 60, 20]}
-        volume={50}
-        opacity={0.5}
-        fade={50}
-      />
-      <Cloud
-        bounds={[50, 10, 10]}
-        position={[-60, 60, 60]}
-        volume={50}
-        opacity={0.5}
-        fade={50}
-      />
+    <Clouds visible={cloud} frustumCulled={false}>
+      {cloudConfigs.map((item, index) => (
+        <Cloud
+          key={index}
+          bounds={item.bounds}
+          position={item.position}
+          volume={item.volume}
+          opacity={item.opacity + 0.4}
+          fade={1}
+          segments={item.segments}
+          seed={item.seed}
+        />
+      ))}
     </Clouds>
   );
 }

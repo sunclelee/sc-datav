@@ -37,8 +37,8 @@ export default function Index() {
           enableZoom
           enableRotate
           zoomSpeed={0.3}
-          minDistance={100}
-          maxDistance={300}
+          // minDistance={100}
+          // maxDistance={300}
           maxPolarAngle={1.5}
         />
       </Canvas>
